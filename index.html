@@ -829,7 +829,7 @@
               <li><span class="step-num">1</span>Verificar si el servicio ZafiroVal está activo en el puesto.</li>
               <li><span class="step-num">2</span>Si no existe, instalar desde el paquete estándar de despliegue.</li>
               <li><span class="step-num">3</span>Configurar URL del validador en Zafiro → Parámetros → Validador.</li>
-              <li><span class="step-num">4</span>Ingresar credenciales según la OS que corresponda (IMED o Sitel).</li>
+              <li><span class="step-num">4</span>Ingresar credenciales según la OS que corresponda (IMED o Sitel). Ver VAL-002</li>
               <li><span class="step-num">5</span>Realizar prueba de validación con un afiliado de prueba.</li>
             </ol>
             <div class="instr-escalate">
@@ -839,14 +839,18 @@
           </div>
           <div class="instr-card-footer">
             <span class="instr-priority alta">Prioridad alta</span>
-            <span class="instr-proc-ref"><i data-lucide="link"></i>Ver INSTRUCTIVO 10 (Proxmox)</span>
+            <span class="instr-proc-ref"><i data-lucide="link"></i>Ver INSTRUCTIVO PARA ZAFIRO VALIDADOR.docx</span>
+          </div>
+          <div class="instr-escalate">
+              <i data-lucide="info"></i>
+              <div>En <strong>Z:\Organizado\Administración\Instructivos\Anteriores</strong>. Estado: Funcional, falta adecuar a los estilos actuales.</div>
           </div>
         </div>
 
         <div class="instr-card">
           <div class="instr-card-header">
             <span class="instr-code-badge">VAL_002</span>
-            <div class="instr-title">Configuración de Credenciales IMED / Sitel / OSDE</div>
+            <div class="instr-title">Configuración de Credenciales IMED / CSF / Sitel (OSDE) / Observer / Colfarma / Adesfa / etc.</div>
           </div>
           <div class="instr-card-body">
             <div class="instr-trigger">
@@ -855,32 +859,35 @@
             </div>
             <div class="instr-steps-title">Pasos clave</div>
             <ol class="instr-steps">
-              <li><span class="step-num">1</span>Identificar el proveedor de validación: IMED (PAMI, IOMA, otros) o Sitel (OSDE).</li>
-              <li><span class="step-num">2</span>Ir a Zafiro → Configuración → Credenciales de Validador.</li>
-              <li><span class="step-num">3</span>Ingresar usuario y contraseña provistos por el cliente o por el procedimiento interno.</li>
-              <li><span class="step-num">4</span>Si es Swiss Medical: verificar token de afiliado (error "Error en Formato Token Afiliado").</li>
-              <li><span class="step-num">5</span>Probar con una validación real y confirmar con el cliente.</li>
+              <li><span class="step-num">1</span>Identificar el proveedor de validación.</li>
+              <li><span class="step-num">2</span>Ir a Zafiro → Adm. del Sistema → Validador por Sucursal.</li>
+              <li><span class="step-num">3</span>Configurar el proveedor de la validación.</li>
             </ol>
             <div class="instr-warn">
               <i data-lucide="alert-circle"></i>
-              <div><strong>Atención:</strong> Las credenciales son por cliente. No copiar credenciales entre clientes.</div>
+              <div><strong>Atención:</strong> Las credenciales son por sucursal.</div>
             </div>
           </div>
           <div class="instr-card-footer">
             <span class="instr-priority alta">Prioridad alta</span>
             <span class="instr-proc-ref"><i data-lucide="link"></i>Proc. #19 (ADESFA)</span>
           </div>
+          
+          <div class="instr-escalate">
+              <i data-lucide="info"></i>
+              <div>Existe un patrón según el proveedor del servicio. <strong>Investigar en Constitución</strong>. En la carpeta indicada en el <strong>Proc. #19 ADESFA</strong> hay varias carpetas con archivos que parecen tener formatos, para diferentes proveedores de validaciones.</div>
+          </div>
         </div>
 
         <div class="instr-card">
           <div class="instr-card-header">
             <span class="instr-code-badge">VAL_003</span>
-            <div class="instr-title">Errores al Validar OS Específica (PAMI, IOMA, Galeno)</div>
+            <div class="instr-title">Errores al Validar OS Específica (PAMI, IOMA, Galeno).</div>
           </div>
           <div class="instr-card-body">
             <div class="instr-trigger">
               <i data-lucide="zap"></i>
-              <div><strong>Trigger:</strong> "error al validar PAMI / IOMA / Galeno", "El WS no arrojó resultados", "Bono Vencido"</div>
+              <div><strong>Trigger:</strong> "Error al validar PAMI / IOMA / Galeno", "El WS no arrojó resultados", "Bono Vencido"</div>
             </div>
             <div class="instr-steps-title">Pasos clave</div>
             <ol class="instr-steps">
@@ -892,14 +899,14 @@
               <li><span class="step-num">6</span>Si IOMA: revisar configuración de coseguros y cupos de UPCN.</li>
               <li><span class="step-num">7</span>Si recetas PAMI ya validadas no se pueden anular → comunicarse con PAMI directamente (error del lado de PAMI).</li>
             </ol>
-            <div class="instr-escalate">
-              <i data-lucide="arrow-up-right"></i>
-              <div><strong>Escalar si:</strong> el error es "Data too long for column" o "Error en Formato Token Afiliado" de Galeno → Desarrollo (requiere nueva versión).</div>
-            </div>
           </div>
           <div class="instr-card-footer">
             <span class="instr-priority alta">Prioridad alta</span>
-            <span class="instr-proc-ref"><i data-lucide="link"></i>Nueva — sin proc. base</span>
+            <span class="instr-proc-ref"><i data-lucide="link"></i>Sin proc. base</span>
+          </div>
+          <div class="instr-escalate">
+              <i data-lucide="info"></i>
+              <div>Falta realizar instructivo para indicar cómo <strong>Configurar Cliente Obra Social, Coseguro o Bono</strong>. En Planes, copiar de otras sucursales. Incluir Plan 2 para Validaciones Especiales por externo.</div>
           </div>
         </div>
 
@@ -915,11 +922,7 @@
             </div>
             <div class="instr-steps-title">Pasos clave</div>
             <ol class="instr-steps">
-              <li><span class="step-num">1</span>Ir a Zafiro → Validadores por Sucursal → seleccionar sucursal afectada.</li>
-              <li><span class="step-num">2</span>Revisar si la OS tiene configurada una sustituta (ej. San Vicente por Korn).</li>
-              <li><span class="step-num">3</span>Para coseguros: verificar reglas de entrada del validador para UPCN.</li>
-              <li><span class="step-num">4</span>Ajustar cupos según lo indicado por el cliente.</li>
-              <li><span class="step-num">5</span>Probar validación con afiliado con cobertura de coseguro.</li>
+              <li><span class="step-num">1</span>Esto entra dentro del instructivo de Configurar Cliente Obra Social, Coseguro o Bono, en la Configuración de Sucursales Sustitutas.</li>
             </ol>
           </div>
           <div class="instr-card-footer">
